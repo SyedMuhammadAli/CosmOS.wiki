@@ -1,23 +1,28 @@
-## Welcome to the CosmOS wiki!
+## Class responsibilities
 
-NOTE: This project was developed as a part of my Operating System course in 2012, and has not been maintained since. The main ideas in this project are taken from the Operating System Concepts book by Abraham Silberschatz, Greg Gagne, and Peter Baer Galvin. The underlying VM is based on the specifications which can be found in the project.
 
-### Virtual Machine Architecture
+**Dispatcher**
 
-**Main Memory**
-* Memory addressing is 16 bits
-* Memory is simulated by taking a byte (unsigned char) array of 64K
-* All memory references are through Load and Store instructions between Memory and General purpose Registers
-* Stack is of 50 bytes for each process
+* Given a filename.
+* Loads a program info memory given that sufficient frames are avialable
+* Creates a PCB for the given program once the program in loaded into memory.
+* Updates the pageTable inside the PCB with the frame numbers in which the program is loaded
+* Writes the PCB to the kernel space.
+* Adds the process ID to the ready queue.
 
-Registers
-* The architecture has sixteen, 16-bit general purpose registers
-* Sixteen, 16-bit special purpose registers:
-* * The value of first register is always Zero
-* * Three registers for code (base, limit, & counter)
-* * Three registers for stack (base, limit, & counter)
-* * Two registers for data (base & limit)
-* * One for flags
-* * Six Registers reserved for future use
-* Register code is of one byte
-* The register codes are as follows:
+**PCB**
+
+* Holds information of a process along with its current state (registers)
+* Provides interfact to manipulate that information.
+
+**MMU**
+
+* Adds an abstraction layer "over" the memory to "trick" the program into believing that it has contigeous memory locations.
+* Maintains a list of free frames using table data structure.
+* Accepts a logical address and translates that into a physical address that resides in memory.
+* Performs error checking to see if a program in not violating the "address space" of other programs.
+
+**Scheduler**
+
+* Schedules a process and loads its PCB from the memory.
+* once the execution is done it writes the PCB back to the memory.
